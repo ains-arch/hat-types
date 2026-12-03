@@ -155,6 +155,7 @@ pre {
 </style>
 
 ```c++
+int make_hat_int(int i) { return i; }
 struct HatInt {
   int value;
   HatInt(int i) {
@@ -278,20 +279,20 @@ pre {
 
 ```c++
 template <int HeadSize>
-struct HatInt {
-  int value;
-  HatInt(int i) {
-    value = make_hat<HeadSize>(i);
-  }
-};
-
-template <int HeadSize>
 std::optional<int> make_hat(int i) {
   if (i <= HeadSize) {
     return std::nullopt;
   }
   return i;
 }
+
+template <int HeadSize>
+struct HatInt {
+  int value;
+  HatInt(int i) {
+    value = make_hat<HeadSize>(i);
+  }
+};
 ```
 
 <p class="punchline">Constructor Hat</p>
